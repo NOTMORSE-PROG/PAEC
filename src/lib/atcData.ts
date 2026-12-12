@@ -94,13 +94,14 @@ export interface ErrorPattern {
 //     incident?, icaoRef? }
 
 interface RawPhraseEntry {
-  incorrect: string
-  correct: string
+  incorrect?: string
+  correct?: string
   explanation?: string
   pattern: string        // regex source — compiled with new RegExp(pattern, flags)
   flags?: string         // default "i"
   excludePattern?: string // if set and matches the line, the entry is NOT flagged
-  standard: string
+  standard?: string
+  correction?: string    // legacy field used by some entries in place of `standard`
   weight: string
   category: string
   safetyImpact: string
@@ -121,12 +122,15 @@ export const NON_STANDARD_PHRASES: PhraseCorrection[] = (
   } catch {
     nonStandard = /(?!)/   // never matches; entry is silently skipped
   }
+  // Some corpus entries only carry a legacy `correction` field. Fall back to it
+  // so a missing `standard` can never crash the analysis (it is .trim()'d later).
+  const standard = entry.standard ?? entry.correction ?? entry.correct ?? ''
   return {
-    incorrect:    entry.incorrect,
-    correct:      entry.correct,
+    incorrect:    entry.incorrect ?? entry.pattern,
+    correct:      entry.correct ?? standard,
     explanation:  entry.explanation ?? '',
     nonStandard,
-    standard:     entry.standard,
+    standard,
     weight:     (entry.weight    as PhraseCorrection['weight']),
     category:     (entry.category    as PhraseCorrection['category']),
     safetyImpact: (entry.safetyImpact as PhraseCorrection['safetyImpact']),

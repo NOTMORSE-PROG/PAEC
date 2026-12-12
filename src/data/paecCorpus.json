@@ -420,7 +420,11 @@
         "icaoRef": "ICAO Doc 4444 §3.5.1.2"
       },
       {
+        "incorrect": "opo",
+        "correct": "affirm / [read back instruction]",
         "pattern": "\\bopo\\b",
+        "flags": "i",
+        "standard": "affirm / [read back instruction]",
         "correction": "affirm / [read back instruction]",
         "weight": "high",
         "category": "acknowledgment",
@@ -429,7 +433,11 @@
         "icaoRef": "ICAO Doc 9432 Ch. 5"
       },
       {
+        "incorrect": "oo",
+        "correct": "affirm / [read back instruction]",
         "pattern": "\\boo\\b",
+        "flags": "i",
+        "standard": "affirm / [read back instruction]",
         "correction": "affirm / [read back instruction]",
         "weight": "high",
         "category": "acknowledgment",
@@ -438,7 +446,11 @@
         "icaoRef": "ICAO Doc 9432 Ch. 5"
       },
       {
+        "incorrect": "sandali / sandali lang",
+        "correct": "standby",
         "pattern": "\\bsandali\\b|\\bsandali\\s+lang\\b",
+        "flags": "i",
+        "standard": "standby",
         "correction": "standby",
         "weight": "medium",
         "category": "acknowledgment",
@@ -447,7 +459,11 @@
         "icaoRef": "ICAO Doc 9432 Ch. 5"
       },
       {
+        "incorrect": "ganoon / ganun",
+        "correct": "roger",
         "pattern": "\\bganoon\\b|\\bganun\\b",
+        "flags": "i",
+        "standard": "roger",
         "correction": "roger",
         "weight": "medium",
         "category": "acknowledgment",
@@ -456,7 +472,11 @@
         "icaoRef": "ICAO Doc 9432 Ch. 5"
       },
       {
+        "incorrect": "nandoon / nandito",
+        "correct": "[position report in standard format]",
         "pattern": "\\bnandoon\\b|\\bnandito\\b",
+        "flags": "i",
+        "standard": "[position report in standard format]",
         "correction": "[position report in standard format]",
         "weight": "medium",
         "category": "acknowledgment",
@@ -489,67 +509,67 @@
     ],
     "safetyCriticalPatterns": [
       {
-        "pattern": "runways*d{1,2}[LRC]?",
+        "pattern": "runway\\s*\\d{1,2}[LRC]?",
         "description": "Runway designation",
         "weight": "critical"
       },
       {
-        "pattern": "holds*short",
+        "pattern": "hold\\s*short",
         "description": "Hold short instruction",
         "weight": "critical"
       },
       {
-        "pattern": "lines*ups*(?:ands*)?wait",
+        "pattern": "line\\s*up\\s*(?:and\\s*)?wait",
         "description": "Line up and wait",
         "weight": "critical"
       },
       {
-        "pattern": "gos*around",
+        "pattern": "go\\s*around",
         "description": "Go around instruction",
         "weight": "critical"
       },
       {
-        "pattern": "cleareds*(?:tos*)?land",
+        "pattern": "cleared\\s*(?:to\\s*)?land",
         "description": "Landing clearance",
         "weight": "critical"
       },
       {
-        "pattern": "cleareds*(?:fors*)?takes*off",
+        "pattern": "cleared\\s*(?:for\\s*)?take\\s*off",
         "description": "Takeoff clearance",
         "weight": "critical"
       },
       {
-        "pattern": "misseds*approach",
+        "pattern": "missed\\s*approach",
         "description": "Missed approach",
         "weight": "critical"
       },
       {
-        "pattern": "cancels*takes*off",
+        "pattern": "cancel\\s*take\\s*off",
         "description": "Takeoff cancellation",
         "weight": "critical"
       },
       {
-        "pattern": "stops*(?:immediately)?",
+        "pattern": "stop\\s*(?:immediately)?",
         "description": "Stop instruction",
         "weight": "critical"
       },
       {
-        "pattern": "traffics*alert",
+        "pattern": "traffic\\s*alert",
         "description": "Traffic alert",
         "weight": "critical"
       },
       {
-        "pattern": "terrains*ahead",
+        "pattern": "terrain\\s*ahead",
         "description": "Terrain warning",
         "weight": "critical"
       },
       {
-        "pattern": "pulls*up",
+        "pattern": "pull\\s*up",
         "description": "Pull up warning",
         "weight": "critical"
       },
       {
-        "pattern": "breaks*(?:left|right)",
+        "pattern": "break\\s*(?:left|right)",
         "description": "Emergency break",
         "weight": "critical"
       },

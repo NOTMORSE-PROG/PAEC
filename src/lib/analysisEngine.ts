@@ -2381,8 +2381,10 @@ function detectAllErrorsWithContext(
     // Check structural issues
     lineErrors.push(...detectStructuralIssues(line))
 
-    // Check safety-critical patterns
-    lineErrors.push(...detectSafetyCriticalIssues(line))
+    // Safety-critical phrases (runway, hold short, go around, cleared to land, …)
+    // are NOT errors on their own: saying them correctly is expected. They are
+    // recorded in calculateSafetyMetrics() instead, and mistakes in them are
+    // caught by the readback, number and non-standard checks.
 
     // Check for correction exchanges (runway swaps, frequency corrections)
     lineErrors.push(...detectCorrectionExchanges(line))
@@ -3026,26 +3028,6 @@ function detectStructuralIssues(line: ParsedLine): PhraseologyError[] {
   return errors
 }
 
-
-function detectSafetyCriticalIssues(line: ParsedLine): PhraseologyError[] {
-  const errors: PhraseologyError[] = []
-
-  for (const pattern of SAFETY_CRITICAL_PATTERNS) {
-    if (pattern.pattern.test(line.text)) {
-      errors.push({
-        line: line.lineNumber,
-        original: line.rawText,
-        issue: pattern.description,
-        suggestion: 'Verify proper handling of this phrase',
-        weight: pattern.weight === 'critical' ? 'high' : 'medium',
-        category: 'safety',
-        safetyImpact: 'safety',
-      })
-    }
-  }
-
-  return errors
-}
 
 // ---------------------------------------------------------------------------
 // Correction Exchange Detection
